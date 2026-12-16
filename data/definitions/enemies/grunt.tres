@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b03mcum3y1on0"]
+
+[ext_resource type="Script" uid="uid://bgu7q7tb4spnr" path="res://data/resources/ability_data.gd" id="1_co22i"]
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="2_x753e"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="3_ldqj2"]
+
+[sub_resource type="Resource" id="Resource_ngqgo"]
+script = ExtResource("3_ldqj2")
+max_hp = 8
+move_range = 4
+attack_range = 4
+damage = 3
+accuracy = 65
+initiative = 4
+
+[resource]
+script = ExtResource("2_x753e")
+id = &"grunt"
+stats = SubResource("Resource_ngqgo")

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://xkpb7o2th7xh"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_2huqu"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_scmt8"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="3_rda5i"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="4_drlcs"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_yigcx"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_drlcs"]
+
+[sub_resource type="Resource" id="Resource_hgq30"]
+script = ExtResource("2_scmt8")
+enemy = ExtResource("3_rda5i")
+count = 3
+
+[sub_resource type="Resource" id="Resource_xq6qr"]
+script = ExtResource("2_scmt8")
+enemy = ExtResource("4_drlcs")
+
+[sub_resource type="Resource" id="Resource_3c8tw"]
+script = ExtResource("4_yigcx")
+kind = 1
+
+[sub_resource type="Resource" id="Resource_lqjd0"]
+script = ExtResource("4_yigcx")
+primary = false
+bonus_credits = 60
+bonus_materials = 5
+
+[resource]
+script = ExtResource("5_drlcs")
+id = &"mission_10"
+unlock_requires = Array[StringName]([&"mission_09"])
+story_order = 10
+display_name = "Extraction"
+description = "Rejoignez la zone d'extraction (en haut à gauche) avec TOUTE l'escouade. Éliminer les hostiles est facultatif."
+map_scene_path = "res://battle/maps/map_extraction_01.tscn"
+difficulty = 2
+enemy_spawns = Array[ExtResource("2_scmt8")]([SubResource("Resource_hgq30"), SubResource("Resource_xq6qr")])
+objectives = Array[ExtResource("4_yigcx")]([SubResource("Resource_3c8tw"), SubResource("Resource_lqjd0")])
+reward_credits = 180
+reward_materials = 25
+reward_xp = 80

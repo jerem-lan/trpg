@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://c0ur2kieo3f2x"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_nxpke"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_ms8kf"]
+[ext_resource type="Resource" uid="uid://bqwje5esexad6" path="res://data/definitions/enemies/alpha_raptor.tres" id="3_g4kdb"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="4_3rdv6"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_g4kdb"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_3rdv6"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="5_guh3v"]
+[ext_resource type="Texture2D" uid="uid://i412jxd0f2ut" path="res://art/terrain/highlands_a.png" id="6_guh3v"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="7_afu4k"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_hill_01.tscn" id="8_njumk"]
+
+[sub_resource type="Resource" id="Resource_afu4k"]
+script = ExtResource("2_ms8kf")
+enemy = ExtResource("3_g4kdb")
+
+[sub_resource type="Resource" id="Resource_njumk"]
+script = ExtResource("2_ms8kf")
+enemy = ExtResource("4_3rdv6")
+count = 4
+aggro_override = 8
+
+[sub_resource type="Resource" id="Resource_j87ck"]
+script = ExtResource("2_ms8kf")
+enemy = ExtResource("5_guh3v")
+count = 2
+
+[sub_resource type="Resource" id="Resource_p1ql1"]
+script = ExtResource("7_afu4k")
+template_map = ExtResource("8_njumk")
+ground_texture = ExtResource("6_guh3v")
+chunks_x = 4
+tags = Array[StringName]([&"hill", &"open"])
+seed_value = 710155
+hill_count = 3
+
+[sub_resource type="Resource" id="Resource_isxgf"]
+script = ExtResource("4_g4kdb")
+kind = 3
+display_name = "Abattre le raptor alpha"
+turns = 0
+target_enemy_id = &"alpha_raptor"
+
+[sub_resource type="Resource" id="Resource_22hmg"]
+script = ExtResource("4_g4kdb")
+primary = false
+bonus_credits = 80
+bonus_materials = 8
+
+[resource]
+script = ExtResource("5_3rdv6")
+id = &"mission_13"
+unlock_requires = Array[StringName]([&"mission_12"])
+story_order = 13
+biome_id = &"highlands"
+display_name = "Chasse à l'alpha"
+description = "Un raptor alpha mène la meute. L'abattre suffit à remporter la mission."
+map_scene_path = "res://battle/maps/map_hill_01.tscn"
+max_squad_size = 6
+difficulty = 4
+generated_map = SubResource("Resource_p1ql1")
+enemy_spawns = Array[ExtResource("2_ms8kf")]([SubResource("Resource_afu4k"), SubResource("Resource_njumk"), SubResource("Resource_j87ck")])
+objectives = Array[ExtResource("4_g4kdb")]([SubResource("Resource_isxgf"), SubResource("Resource_22hmg")])
+reward_credits = 380
+reward_materials = 60
+reward_xp = 140

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechData" format=3 uid="uid://dts7m7jys7nwu"]
+
+[ext_resource type="Script" uid="uid://b8mu2mhgixx5h" path="res://data/resources/tech_effect.gd" id="1_ihd35"]
+[ext_resource type="Script" uid="uid://b5rbcs1584vaq" path="res://data/resources/tech_data.gd" id="2_xw52i"]
+
+[sub_resource type="Resource" id="Resource_33h20"]
+script = ExtResource("1_ihd35")
+
+[resource]
+script = ExtResource("2_xw52i")
+id = &"optics"
+display_name = "Optiques améliorées"
+cost_credits = 100
+cost_materials = 20
+effects = Array[ExtResource("1_ihd35")]([SubResource("Resource_33h20")])

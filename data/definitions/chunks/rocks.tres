@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapChunkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/map_chunk_data.gd" id="1_chunk"]
+
+[resource]
+script = ExtResource("1_chunk")
+id = &"rocks"
+layout = "o.....\n.o..o.\n......\n..o...\n....o.\n.o...."
+tags = Array[StringName]([&"open", &"cover"])
+weight = 1.0

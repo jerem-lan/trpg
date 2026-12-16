@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://eotf7lg6w5fk"]
+
+[ext_resource type="Script" uid="uid://b107lmieh3g6e" path="res://data/resources/equipment_data.gd" id="1_6wx6g"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="2_peip4"]
+
+[sub_resource type="Resource" id="Resource_efatg"]
+script = ExtResource("2_peip4")
+attack_range = 5
+damage = 7
+
+[resource]
+script = ExtResource("1_6wx6g")
+id = &"rifle_plasma"
+display_name = "Fusil à plasma"
+cost_credits = 250
+unlocked_by_default = false
+stat_bonus = SubResource("Resource_efatg")

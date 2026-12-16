@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.56, 0.39, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.38, 0.26, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_1")
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_2")
+size = Vector3(0.84, 0.1, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_2")
+size = Vector3(0.84, 0.1, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_2")
+size = Vector3(0.86, 0.06, 0.86)
+
+[node name="Crate" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("Mesh_3")
+
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Mesh_4")
+
+[node name="BandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_5")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("Mesh_6")

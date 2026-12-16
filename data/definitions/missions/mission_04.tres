@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://c3ug8dpsjafeg"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_v2tmq"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_hjel4"]
+[ext_resource type="Resource" uid="uid://b03mcum3y1on0" path="res://data/definitions/enemies/grunt.tres" id="3_ltvmu"]
+[ext_resource type="Resource" uid="uid://cmpss4el8kv7m" path="res://data/definitions/enemies/marksman.tres" id="4_f68qe"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_ltvmu"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_f68qe"]
+[ext_resource type="Resource" uid="uid://bi44gaedxwxtr" path="res://data/definitions/enemies/brute.tres" id="5_hy8v2"]
+
+[sub_resource type="Resource" id="Resource_dkdyd"]
+script = ExtResource("2_hjel4")
+enemy = ExtResource("3_ltvmu")
+count = 5
+
+[sub_resource type="Resource" id="Resource_spwib"]
+script = ExtResource("2_hjel4")
+enemy = ExtResource("4_f68qe")
+count = 2
+aggro_override = 10
+
+[sub_resource type="Resource" id="Resource_c2sur"]
+script = ExtResource("2_hjel4")
+enemy = ExtResource("5_hy8v2")
+
+[resource]
+script = ExtResource("5_f68qe")
+id = &"mission_04"
+unlock_requires = Array[StringName]([&"mission_03"])
+story_order = 4
+display_name = "Assaut du pont"
+description = "Franchissez la rivière par les deux ponts. Des hostiles tiennent les deux rives, y compris derrière vous."
+map_scene_path = "res://battle/maps/map_assault_01.tscn"
+max_squad_size = 6
+difficulty = 3
+enemy_spawns = Array[ExtResource("2_hjel4")]([SubResource("Resource_dkdyd"), SubResource("Resource_spwib"), SubResource("Resource_c2sur")])
+reward_credits = 300
+reward_materials = 45
+reward_xp = 110

@@ -1,0 +1,7 @@
+Etape 26 - Dialogues (bulles) pilotes par des fichiers
+
+Copier a la racine du projet (ecrase hub/hub.gd et data/resources/save_data.gd) :
+  data/resources/dialogue_data.gd, core/dialogue_service.gd, ui/shared/dialogue_player.gd
+  data/definitions/dialogues/*.tres  (5 exemples : intro, ruines, hauts plateaux, 1er avant-poste, 1re victoire)
+  data/definitions/dialogues/LISEZMOI.txt  (le mode d'emploi pour ecrire tes propres dialogues)
+Les etapes 24 et 25 doivent deja etre installees.

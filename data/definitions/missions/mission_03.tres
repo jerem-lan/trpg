@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://criql301egwg1"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_lkjiq"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_w4jbr"]
+[ext_resource type="Resource" uid="uid://b03mcum3y1on0" path="res://data/definitions/enemies/grunt.tres" id="3_gfm2l"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_1e2le"]
+[ext_resource type="Resource" uid="uid://cmpss4el8kv7m" path="res://data/definitions/enemies/marksman.tres" id="4_py7jg"]
+[ext_resource type="Texture2D" uid="uid://bf8p0l4jhcmau" path="res://art/terrain/plains_a.png" id="5_dg0sg"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_py7jg"]
+[ext_resource type="Texture2D" uid="uid://dxu3w604ghuqf" path="res://art/terrain/plains_b.png" id="6_3gdve"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="7_sl4ii"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_skirmish_01.tscn" id="8_q1qte"]
+
+[sub_resource type="Resource" id="Resource_dg0sg"]
+script = ExtResource("2_w4jbr")
+enemy = ExtResource("3_gfm2l")
+count = 4
+aggro_override = 7
+
+[sub_resource type="Resource" id="Resource_3gdve"]
+script = ExtResource("2_w4jbr")
+enemy = ExtResource("4_py7jg")
+aggro_override = 9
+
+[sub_resource type="Resource" id="Resource_mkuo6"]
+script = ExtResource("7_sl4ii")
+template_map = ExtResource("8_q1qte")
+ground_texture = ExtResource("5_dg0sg")
+ground_texture_alt = ExtResource("6_3gdve")
+chunks_x = 4
+tags = Array[StringName]([&"open", &"water"])
+seed_value = 710122
+hill_count = 3
+
+[resource]
+script = ExtResource("5_py7jg")
+id = &"mission_03"
+unlock_requires = Array[StringName]([&"mission_02"])
+story_order = 3
+biome_id = &"plains"
+display_name = "Escarmouche"
+description = "Un groupe hostile tient la clairière. Ils sont dispersés : approchez avec prudence."
+map_scene_path = "res://battle/maps/map_skirmish_01.tscn"
+difficulty = 2
+generated_map = SubResource("Resource_mkuo6")
+enemy_spawns = Array[ExtResource("2_w4jbr")]([SubResource("Resource_dg0sg"), SubResource("Resource_3gdve")])
+reward_credits = 150
+reward_materials = 20
+reward_xp = 70

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" format=3 uid="uid://buhn0vj67q0rl"]
+
+[ext_resource type="Script" uid="uid://b8mu2mhgixx5h" path="res://data/resources/tech_effect.gd" id="1_rwofx"]
+[ext_resource type="Script" uid="uid://b5rbcs1584vaq" path="res://data/resources/tech_data.gd" id="2_4r6yc"]
+
+[sub_resource type="Resource" id="Resource_hx1wb"]
+script = ExtResource("1_rwofx")
+type = 1
+equipment_id = &"rifle_plasma"
+
+[resource]
+script = ExtResource("2_4r6yc")
+id = &"plasma_weapons"
+display_name = "Armes à plasma"
+cost_credits = 200
+cost_materials = 60
+prerequisites = Array[StringName]([&"optics"])
+effects = Array[ExtResource("1_rwofx")]([SubResource("Resource_hx1wb")])

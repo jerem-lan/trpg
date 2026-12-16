@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ruins_discovered"
+title = "Première arrivée dans des ruines (exemple)"
+trigger = 5
+trigger_id = &"ruins"
+trigger_value = 1
+requires_story = &""
+order = 10
+script_text = "Des murs effondrés, bien trop réguliers pour être naturels.\n{chef} | Ça ressemble à une construction. Quelqu'un a vécu ici, il y a longtemps.\nCommandant | Notez tout ce que vous voyez. Nous ne sommes peut-être pas les premiers."

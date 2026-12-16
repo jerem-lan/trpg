@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://by2wtieqgwehb"]
+
+[ext_resource type="Script" uid="uid://b107lmieh3g6e" path="res://data/resources/equipment_data.gd" id="1_f56dg"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="2_iga7f"]
+
+[sub_resource type="Resource" id="Resource_4cuu3"]
+script = ExtResource("2_iga7f")
+heal_power = 3
+
+[resource]
+script = ExtResource("1_f56dg")
+id = &"medkit"
+display_name = "Kit de soins"
+slot = 1
+cost_credits = 30
+stat_bonus = SubResource("Resource_4cuu3")

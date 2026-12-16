@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitClassData" format=3 uid="uid://c5qdy6cwaiu1t"]
+
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="1_h01sq"]
+[ext_resource type="Script" uid="uid://muyvicms43km" path="res://data/resources/unit_class_data.gd" id="2_u7yy2"]
+
+[sub_resource type="Resource" id="Resource_r6w5g"]
+script = ExtResource("1_h01sq")
+max_hp = 12
+move_range = 5
+defense = 1
+accuracy = 70
+initiative = 5
+
+[sub_resource type="Resource" id="Resource_re64f"]
+script = ExtResource("1_h01sq")
+max_hp = 2
+accuracy = 2
+
+[resource]
+script = ExtResource("2_u7yy2")
+id = &"assault"
+display_name = "Assaut"
+recruit_cost = 60
+default_weapon_id = &"rifle_basic"
+base_stats = SubResource("Resource_r6w5g")
+growth_per_level = SubResource("Resource_re64f")

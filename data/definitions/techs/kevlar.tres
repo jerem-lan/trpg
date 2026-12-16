@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TechData" format=3 uid="uid://cv8tjjh7qg5nd"]
+
+[ext_resource type="Script" uid="uid://b8mu2mhgixx5h" path="res://data/resources/tech_effect.gd" id="1_4buff"]
+[ext_resource type="Script" uid="uid://b5rbcs1584vaq" path="res://data/resources/tech_data.gd" id="2_w2av3"]
+
+[sub_resource type="Resource" id="Resource_vifo7"]
+script = ExtResource("1_4buff")
+stat = 0
+value = 3
+
+[resource]
+script = ExtResource("2_w2av3")
+id = &"kevlar"
+display_name = "Gilets en Kevlar"
+cost_credits = 80
+cost_materials = 30
+effects = Array[ExtResource("1_4buff")]([SubResource("Resource_vifo7")])

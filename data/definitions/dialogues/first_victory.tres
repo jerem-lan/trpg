@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"first_victory"
+title = "Première victoire (exemple)"
+trigger = 7
+trigger_id = &""
+trigger_value = 1
+requires_story = &""
+order = 30
+script_text = "Commandant | Premier combat gagné. Mais ne vous y trompez pas : cette planète ne nous laissera pas souffler."

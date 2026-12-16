@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MapGenParams" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/resources/map_gen_params.gd" id="1_params"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_skirmish_01.tscn" id="2_template"]
+
+[resource]
+script = ExtResource("1_params")
+template_map = ExtResource("2_template")
+chunks_x = 4
+chunks_y = 3
+terminal_count = 3
+enemy_spawns = 14

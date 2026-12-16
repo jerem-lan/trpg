@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3 uid="uid://dfrtjkfudn183"]
+
+[ext_resource type="Script" uid="uid://dawb0s0byte5o" path="res://data/resources/fauna_entry.gd" id="1_jia4a"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="2_ih3e0"]
+[ext_resource type="Resource" uid="uid://vr0tyggrrcq" path="res://data/definitions/enemies/triceratops.tres" id="3_ur783"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="4_tgujy"]
+[ext_resource type="Script" uid="uid://dge6x0wuolvev" path="res://data/resources/biome_data.gd" id="5_cy2ux"]
+[ext_resource type="Texture2D" uid="uid://i412jxd0f2ut" path="res://art/terrain/highlands_a.png" id="5_ih3e0"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_hill_01.tscn" id="6_gb471"]
+
+[sub_resource type="Resource" id="Resource_f36h4"]
+script = ExtResource("1_jia4a")
+enemy = ExtResource("2_ih3e0")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_nxion"]
+script = ExtResource("1_jia4a")
+enemy = ExtResource("3_ur783")
+weight = 2.0
+min_difficulty = 2
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_5jrw5"]
+script = ExtResource("1_jia4a")
+enemy = ExtResource("4_tgujy")
+max_count = 2
+
+[resource]
+script = ExtResource("5_cy2ux")
+id = &"highlands"
+display_name = "Hauts plateaux"
+description = "Falaises, crêtes et rampes. Celui qui tient les hauteurs domine le terrain."
+template_map = ExtResource("6_gb471")
+ground_texture = ExtResource("5_ih3e0")
+chunk_tags = Array[StringName]([&"hill", &"open"])
+fauna = Array[ExtResource("1_jia4a")]([SubResource("Resource_f36h4"), SubResource("Resource_nxion"), SubResource("Resource_5jrw5")])
+min_missions_completed = 4
+loot_wood = 0.2
+loot_stone = 0.6
+loot_food = 0.2
+gather_danger = 1.3
+sun_color = Color(1, 0.93, 0.8, 1)
+sun_energy = 1.1
+ambient_color = Color(0.8, 0.85, 0.95, 1)
+background_color = Color(0.14, 0.17, 0.22, 1)

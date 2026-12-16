@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.16, 0.17, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.86, 0.69, 0.56, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_3"]
+albedo_color = Color(0.28, 0.29, 0.33, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_4"]
+albedo_color = Color(0.4, 0.55, 0.9, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_1")
+size = Vector3(0.16, 0.42, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_1")
+size = Vector3(0.16, 0.42, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_4")
+size = Vector3(0.44, 0.5, 0.27)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_4")
+size = Vector3(0.12, 0.42, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Mat_4")
+size = Vector3(0.12, 0.42, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Mat_4")
+size = Vector3(0.3, 0.34, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
+material = SubResource("Mat_2")
+size = Vector3(0.26, 0.26, 0.26)
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Mat_4")
+size = Vector3(0.33, 0.14, 0.33)
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Mat_1")
+size = Vector3(0.2, 0.06, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Mat_3")
+size = Vector3(0.07, 0.09, 0.6)
+
+[node name="UnitModel" type="Node3D"]
+
+[node name="LegL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.21, 0)
+mesh = SubResource("Mesh_5")
+
+[node name="LegR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.21, 0)
+mesh = SubResource("Mesh_6")
+
+[node name="TintBodyTorso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+mesh = SubResource("Mesh_7")
+
+[node name="TintBodyArmL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.66, 0)
+mesh = SubResource("Mesh_8")
+
+[node name="TintBodyArmR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.66, 0)
+mesh = SubResource("Mesh_9")
+
+[node name="TintTeamPack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.2)
+mesh = SubResource("Mesh_10")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+mesh = SubResource("Mesh_11")
+
+[node name="TintTeamHelmet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21, 0)
+mesh = SubResource("Mesh_12")
+
+[node name="Visor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.14)
+mesh = SubResource("Mesh_13")
+
+[node name="Weapon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.62, -0.3)
+mesh = SubResource("Mesh_14")

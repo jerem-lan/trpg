@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitClassData" format=3 uid="uid://n8jm1irfdn81"]
+
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="1_1iw6q"]
+[ext_resource type="Script" uid="uid://muyvicms43km" path="res://data/resources/unit_class_data.gd" id="2_3h0ra"]
+
+[sub_resource type="Resource" id="Resource_dbq8x"]
+script = ExtResource("1_1iw6q")
+max_hp = 8
+move_range = 4
+accuracy = 85
+initiative = 6
+
+[sub_resource type="Resource" id="Resource_v1qx2"]
+script = ExtResource("1_1iw6q")
+max_hp = 1
+damage = 1
+accuracy = 2
+
+[resource]
+script = ExtResource("2_3h0ra")
+id = &"sniper"
+display_name = "Tireur d'élite"
+recruit_cost = 80
+default_weapon_id = &"sniper_rifle"
+base_stats = SubResource("Resource_dbq8x")
+growth_per_level = SubResource("Resource_v1qx2")

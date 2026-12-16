@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://d3i7xtnfpfiik"]
+
+[ext_resource type="Script" uid="uid://dtne8ls4lp56j" path="res://data/resources/building_level.gd" id="1_0x04s"]
+[ext_resource type="Script" uid="uid://jdwtiq07eyxx" path="res://data/resources/building_data.gd" id="2_ufyr6"]
+
+[sub_resource type="Resource" id="Resource_3hcv4"]
+script = ExtResource("1_0x04s")
+cost = {
+&"stone": 20,
+&"wood": 60
+}
+effects = {
+&"housing": 4
+}
+
+[sub_resource type="Resource" id="Resource_i8a3u"]
+script = ExtResource("1_0x04s")
+cost = {
+&"stone": 50,
+&"wood": 110
+}
+build_days = 3
+effects = {
+&"housing": 8
+}
+
+[sub_resource type="Resource" id="Resource_swl61"]
+script = ExtResource("1_0x04s")
+cost = {
+&"stone": 90,
+&"wood": 180
+}
+build_days = 4
+workers = 3
+effects = {
+&"housing": 12
+}
+
+[resource]
+script = ExtResource("2_ufyr6")
+id = &"housing"
+display_name = "Habitations"
+description = "Logements pour les colons : la population peut grandir si elle mange à sa faim."
+color = Color(0.75, 0.55, 0.35, 1)
+max_count = 3
+levels = Array[ExtResource("1_0x04s")]([SubResource("Resource_3hcv4"), SubResource("Resource_i8a3u"), SubResource("Resource_swl61")])

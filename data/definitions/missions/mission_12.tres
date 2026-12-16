@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://cylm4e3dqex1h"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_xms66"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_cv5y5"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="3_aacpt"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="4_w8l3q"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_wtte2"]
+[ext_resource type="Texture2D" uid="uid://dasoiiu3autf6" path="res://art/terrain/ruins_a.png" id="5_mwbmt"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_w8l3q"]
+[ext_resource type="Texture2D" uid="uid://dpobeueobtt0t" path="res://art/terrain/ruins_b.png" id="6_ei44o"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="7_8npcg"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_ruins_01.tscn" id="8_nb1mm"]
+
+[sub_resource type="Resource" id="Resource_mwbmt"]
+script = ExtResource("2_cv5y5")
+enemy = ExtResource("3_aacpt")
+count = 5
+aggro_override = 0
+
+[sub_resource type="Resource" id="Resource_ei44o"]
+script = ExtResource("2_cv5y5")
+enemy = ExtResource("4_w8l3q")
+aggro_override = 0
+
+[sub_resource type="Resource" id="Resource_nukiv"]
+script = ExtResource("7_8npcg")
+template_map = ExtResource("8_nb1mm")
+ground_texture = ExtResource("5_mwbmt")
+ground_texture_alt = ExtResource("6_ei44o")
+chunks_x = 4
+tags = Array[StringName]([&"ruins", &"open"])
+seed_value = 710154
+hill_count = 3
+
+[sub_resource type="Resource" id="Resource_20ifb"]
+script = ExtResource("4_wtte2")
+kind = 2
+display_name = "Tenir la position"
+
+[resource]
+script = ExtResource("5_w8l3q")
+id = &"mission_12"
+unlock_requires = Array[StringName]([&"mission_11"])
+story_order = 12
+biome_id = &"ruins"
+display_name = "Tenir la position"
+description = "Les prédateurs vous ont repérés. Tenez 5 tours en attendant les secours."
+map_scene_path = "res://battle/maps/map_ruins_01.tscn"
+difficulty = 3
+generated_map = SubResource("Resource_nukiv")
+enemy_spawns = Array[ExtResource("2_cv5y5")]([SubResource("Resource_mwbmt"), SubResource("Resource_ei44o")])
+objectives = Array[ExtResource("4_wtte2")]([SubResource("Resource_20ifb")])
+reward_credits = 240
+reward_materials = 30
+reward_xp = 100

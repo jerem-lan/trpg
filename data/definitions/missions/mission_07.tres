@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://bowh20c280g1d"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_dq2vw"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_pf48q"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="3_6gavo"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_6gavo"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="4_xb5m2"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_32lrw"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_skirmish_01.tscn" id="5_pf48q"]
+
+[sub_resource type="Resource" id="Resource_32lrw"]
+script = ExtResource("2_pf48q")
+enemy = ExtResource("3_6gavo")
+count = 4
+
+[sub_resource type="Resource" id="Resource_pf48q"]
+script = ExtResource("4_xb5m2")
+template_map = ExtResource("5_pf48q")
+metadata/_custom_type_script = "uid://qqthdmcfsirf"
+
+[resource]
+script = ExtResource("5_32lrw")
+id = &"mission_07"
+unlock_requires = Array[StringName]([&"mission_06"])
+story_order = 7
+biome_id = &"plains"
+display_name = "Premier contact"
+description = "Des empreintes de griffes partout. Une meute de vélociraptors rôde : ils bondissent par-dessus les obstacles."
+map_scene_path = "res://battle/maps/map_skirmish_01.tscn"
+difficulty = 2
+generated_map = SubResource("Resource_pf48q")
+enemy_spawns = Array[ExtResource("2_pf48q")]([SubResource("Resource_32lrw")])
+reward_credits = 150
+reward_materials = 20
+reward_xp = 70

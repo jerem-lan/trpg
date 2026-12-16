@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://clqi1i1lpyk51"]
+
+[ext_resource type="Script" uid="uid://c3eucpgwjvios" path="res://battle/battle.gd" id="1_battle"]
+[ext_resource type="Script" uid="uid://bytpq10q5ea2y" path="res://battle/grid/grid_service.gd" id="2_grid"]
+[ext_resource type="Script" uid="uid://ucdajwh70lyf" path="res://battle/battle_manager.gd" id="3_mgr"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_01.tscn" id="4_map"]
+[ext_resource type="Script" uid="uid://b6cinfjnxb8v1" path="res://battle/states/deploy_state.gd" id="5_deploy"]
+[ext_resource type="Script" uid="uid://6slyphc625tc" path="res://battle/states/select_state.gd" id="6_select"]
+[ext_resource type="Script" uid="uid://d03fvajkx4a6s" path="res://battle/states/move_state.gd" id="7_move"]
+[ext_resource type="Script" uid="uid://bwrx4v85rxyj1" path="res://battle/states/action_state.gd" id="8_action"]
+[ext_resource type="Script" uid="uid://sujesntgtstt" path="res://battle/states/enemy_turn_state.gd" id="9_enemy"]
+[ext_resource type="Script" uid="uid://cp7asv8k2oipa" path="res://battle/states/result_state.gd" id="10_result"]
+[ext_resource type="Script" uid="uid://8cu0uudt3t0p" path="res://battle/ui/battle_hud.gd" id="11_hud"]
+[ext_resource type="Script" uid="uid://brqdgagic34rr" path="res://battle/camera/battle_camera.gd" id="12_cam"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.11, 0.13, 0.17, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.8, 0.92, 1)
+ambient_light_energy = 0.55
+
+[node name="Battle" type="Node3D" unique_id=179874064]
+script = ExtResource("1_battle")
+fallback_map = ExtResource("4_map")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=436461592]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1869164540]
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="." unique_id=667128250]
+
+[node name="GridService" type="Node" parent="." unique_id=1612614800]
+script = ExtResource("2_grid")
+
+[node name="BattleManager" type="Node" parent="." unique_id=989024852]
+script = ExtResource("3_mgr")
+
+[node name="Deploy" type="Node" parent="BattleManager" unique_id=2104933713]
+script = ExtResource("5_deploy")
+
+[node name="Select" type="Node" parent="BattleManager" unique_id=861901334]
+script = ExtResource("6_select")
+
+[node name="Move" type="Node" parent="BattleManager" unique_id=1227211964]
+script = ExtResource("7_move")
+
+[node name="Action" type="Node" parent="BattleManager" unique_id=467370937]
+script = ExtResource("8_action")
+
+[node name="EnemyTurn" type="Node" parent="BattleManager" unique_id=66894286]
+script = ExtResource("9_enemy")
+
+[node name="Result" type="Node" parent="BattleManager" unique_id=1146943803]
+script = ExtResource("10_result")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1820237199]
+script = ExtResource("12_cam")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2090687462]
+
+[node name="BattleUI" type="CanvasLayer" parent="." unique_id=1948744552]
+script = ExtResource("11_hud")

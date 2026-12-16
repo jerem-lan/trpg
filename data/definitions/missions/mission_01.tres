@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://7esw0a4jklep"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_7avx6"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_b5cxa"]
+[ext_resource type="Resource" uid="uid://b03mcum3y1on0" path="res://data/definitions/enemies/grunt.tres" id="3_nynfu"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_kgi0r"]
+[ext_resource type="Resource" uid="uid://cmpss4el8kv7m" path="res://data/definitions/enemies/marksman.tres" id="4_qfo3f"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_qfo3f"]
+
+[sub_resource type="Resource" id="Resource_bn7gw"]
+script = ExtResource("2_b5cxa")
+enemy = ExtResource("3_nynfu")
+count = 2
+
+[sub_resource type="Resource" id="Resource_apdms"]
+script = ExtResource("2_b5cxa")
+enemy = ExtResource("4_qfo3f")
+
+[resource]
+script = ExtResource("5_qfo3f")
+id = &"mission_01"
+story_order = 1
+display_name = "Reconnaissance"
+description = "Une zone à sécuriser. Des hostiles ont été repérés."
+map_scene_path = "res://battle/maps/map_01.tscn"
+enemy_spawns = Array[ExtResource("2_b5cxa")]([SubResource("Resource_bn7gw"), SubResource("Resource_apdms")])

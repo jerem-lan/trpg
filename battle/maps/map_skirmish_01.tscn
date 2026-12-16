@@ -1,0 +1,11 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://battle/maps/battle_map.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://battle/assets/props/crate.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://battle/assets/props/rock.tscn" id="3_rock"]
+[ext_resource type="PackedScene" path="res://battle/assets/props/wall_block.tscn" id="4_wall"]
+
+[node name="Map" type="Node3D"]
+script = ExtResource("1_map")
+layout = ".....E........\n.........E.E..\n.E....#....oE.\n..E...##...o..\n...o........E.\n...o.....##...\n.......~..#...\n.....oo~~.....\n..............\n..o.....#.....\n.Po.....##....\n.PP..##.......\n.PPP..#.......\n.............."
+obstacle_scenes = Array[PackedScene]([ExtResource("2_crate"), ExtResource("3_rock"), ExtResource("4_wall")])

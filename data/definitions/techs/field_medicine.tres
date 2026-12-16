@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" format=3 uid="uid://c528vprbd8mb5"]
+
+[ext_resource type="Script" uid="uid://b8mu2mhgixx5h" path="res://data/resources/tech_effect.gd" id="1_k3q8g"]
+[ext_resource type="Script" uid="uid://b5rbcs1584vaq" path="res://data/resources/tech_data.gd" id="2_md873"]
+
+[sub_resource type="Resource" id="Resource_fp1wd"]
+script = ExtResource("1_k3q8g")
+stat = 7
+value = 2
+
+[resource]
+script = ExtResource("2_md873")
+id = &"field_medicine"
+display_name = "Médecine de terrain"
+cost_credits = 120
+cost_materials = 25
+prerequisites = Array[StringName]([&"kevlar"])
+effects = Array[ExtResource("1_k3q8g")]([SubResource("Resource_fp1wd")])

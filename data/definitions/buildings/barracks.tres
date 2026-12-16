@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dyh3ebrn4pw3u"]
+
+[ext_resource type="Script" uid="uid://dtne8ls4lp56j" path="res://data/resources/building_level.gd" id="1_1s42u"]
+[ext_resource type="Script" uid="uid://jdwtiq07eyxx" path="res://data/resources/building_data.gd" id="2_v2brn"]
+
+[sub_resource type="Resource" id="Resource_2hjq1"]
+script = ExtResource("1_1s42u")
+cost = {
+&"stone": 60,
+&"wood": 80
+}
+build_days = 4
+workers = 3
+effects = {
+&"squad_size": 1
+}
+
+[sub_resource type="Resource" id="Resource_44wlv"]
+script = ExtResource("1_1s42u")
+cost = {
+&"stone": 120,
+&"wood": 160
+}
+build_days = 5
+workers = 3
+effects = {
+&"squad_size": 2
+}
+
+[resource]
+script = ExtResource("2_v2brn")
+id = &"barracks"
+display_name = "Caserne"
+description = "Entraînement et équipement : plus de soldats peuvent partir en mission."
+color = Color(0.35, 0.5, 0.75, 1)
+levels = Array[ExtResource("1_1s42u")]([SubResource("Resource_2hjq1"), SubResource("Resource_44wlv")])

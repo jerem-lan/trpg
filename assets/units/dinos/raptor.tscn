@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://t2uce72hqpao"]
+
+[ext_resource type="PackedScene" uid="uid://bycrd5y05ti82" path="res://assets/units/dinos/Velociraptor.fbx" id="1_a7hbj"]
+
+[node name="Raptor" type="Node3D" unique_id=1160723678]
+
+[node name="Velociraptor" parent="." unique_id=2053454582 instance=ExtResource("1_a7hbj")]

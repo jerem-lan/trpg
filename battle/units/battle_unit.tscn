@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://battle/units/battle_unit.gd" id="1_unit"]
+[ext_resource type="Script" path="res://battle/units/components/stats_component.gd" id="2_stats"]
+[ext_resource type="Script" path="res://battle/units/components/movement_component.gd" id="3_move"]
+[ext_resource type="Script" path="res://battle/units/components/attack_component.gd" id="4_attack"]
+[ext_resource type="Script" path="res://battle/units/components/ai_component.gd" id="5_ai"]
+[ext_resource type="PackedScene" path="res://battle/assets/units/unit_model.tscn" id="6_model"]
+
+[node name="BattleUnit" type="Node3D"]
+script = ExtResource("1_unit")
+
+[node name="Model" parent="." instance=ExtResource("6_model")]
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("2_stats")
+
+[node name="MovementComponent" type="Node" parent="."]
+script = ExtResource("3_move")
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("4_attack")
+
+[node name="AIComponent" type="Node" parent="."]
+script = ExtResource("5_ai")

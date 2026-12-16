@@ -1,0 +1,31 @@
+DIALOGUES (bulles) - comment en ajouter
+
+1. Dans Godot : clic droit sur ce dossier -> Nouvelle ressource -> DialogueData -> enregistre-la ici
+   (ou duplique un des exemples : clic droit -> Dupliquer).
+2. Renseigne l'id (unique, par exemple "arrivee_ruines"), choisis le "Trigger", remplis le texte.
+3. C'est tout : au lancement suivant, le dialogue s'affichera quand son déclencheur sera vrai.
+   Chaque dialogue ne s'affiche qu'une seule fois par partie.
+
+TEXTE (champ Script Text) - une réplique par ligne :
+    Commandant | Voilà ce que dit le personnage.
+    Une ligne sans barre verticale est de la narration (italique, sans nom).
+    # une ligne qui commence par # est une note, ignorée.
+    Mots spéciaux : {chef} (premier soldat de l'équipe), {jour}.
+La barre verticale "|" se tape avec AltGr + 6 sur un clavier AZERTY.
+
+DÉCLENCHEURS (champ Trigger) - c'est toujours un ÉTAT du jeu, vérifié à chaque jour qui passe
+et à l'ouverture du Hub, donc rien n'est manqué :
+    GAME_START        dès l'ouverture de la partie
+    DAY_REACHED       jour atteint (Trigger Value = le jour)
+    STORY_AVAILABLE   une mission d'histoire devient la mission en cours (Trigger Id = id de la mission)
+    STORY_COMPLETED   une mission d'histoire est terminée (Trigger Id = id de la mission)
+    AT_MISSION        l'équipe arrive sur le lieu d'une mission (Trigger Id = id, vide = n'importe laquelle)
+    BIOME_REACHED     l'équipe entre dans un biome pour la 1re fois (Trigger Id = plains, ruins ou highlands)
+    OUTPOSTS_BUILT    nombre d'avant-postes terminés (Trigger Value)
+    MISSIONS_DONE     nombre de combats gagnés (Trigger Value)
+    BUILDING_BUILT    un bâtiment est construit (Trigger Id = id du bâtiment : housing, barracks, infirmary,
+                      farm, sawmill, quarry)
+Option "Requires Story" : le dialogue n'apparaît qu'après avoir terminé cette mission d'histoire.
+Si plusieurs dialogues se déclenchent en même temps, le plus petit "Order" passe en premier.
+
+Les ids de missions d'histoire sont ceux de tes fichiers dans data/definitions/missions/.

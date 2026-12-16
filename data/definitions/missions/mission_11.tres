@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://da32s8vf7ihc1"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_6p58v"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_45fsm"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="3_l0ow8"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_l0ow8"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="4_mgwcd"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_mgwcd"]
+[ext_resource type="Resource" uid="uid://vr0tyggrrcq" path="res://data/definitions/enemies/triceratops.tres" id="5_t8yv0"]
+
+[sub_resource type="Resource" id="Resource_toy6t"]
+script = ExtResource("2_45fsm")
+enemy = ExtResource("3_l0ow8")
+count = 3
+
+[sub_resource type="Resource" id="Resource_6g600"]
+script = ExtResource("2_45fsm")
+enemy = ExtResource("4_mgwcd")
+count = 2
+
+[sub_resource type="Resource" id="Resource_5hkye"]
+script = ExtResource("2_45fsm")
+enemy = ExtResource("5_t8yv0")
+
+[sub_resource type="Resource" id="Resource_5yfii"]
+script = ExtResource("4_l0ow8")
+kind = 4
+display_name = "Analyser les terminaux"
+
+[resource]
+script = ExtResource("5_mgwcd")
+id = &"mission_11"
+unlock_requires = Array[StringName]([&"mission_10"])
+story_order = 11
+display_name = "Relais abandonnés"
+description = "Trois terminaux d'une ancienne balise sont dispersés dans la zone. Approchez-vous (case voisine) et analysez-les [I]."
+map_scene_path = "res://battle/maps/map_relay_01.tscn"
+max_squad_size = 6
+difficulty = 3
+enemy_spawns = Array[ExtResource("2_45fsm")]([SubResource("Resource_toy6t"), SubResource("Resource_6g600"), SubResource("Resource_5hkye")])
+objectives = Array[ExtResource("4_l0ow8")]([SubResource("Resource_5yfii")])
+reward_credits = 300
+reward_materials = 45
+reward_xp = 120

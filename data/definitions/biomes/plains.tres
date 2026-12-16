@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3 uid="uid://qcld06mx8a0x"]
+
+[ext_resource type="Script" uid="uid://dawb0s0byte5o" path="res://data/resources/fauna_entry.gd" id="1_aj8io"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="2_s1dop"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="3_20x63"]
+[ext_resource type="Resource" uid="uid://vr0tyggrrcq" path="res://data/definitions/enemies/triceratops.tres" id="4_7e3jr"]
+[ext_resource type="Texture2D" uid="uid://bf8p0l4jhcmau" path="res://art/terrain/plains_a.png" id="5_20x63"]
+[ext_resource type="Script" uid="uid://dge6x0wuolvev" path="res://data/resources/biome_data.gd" id="5_bcwrb"]
+[ext_resource type="Texture2D" uid="uid://dxu3w604ghuqf" path="res://art/terrain/plains_b.png" id="6_7e3jr"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_skirmish_01.tscn" id="6_w87d6"]
+
+[sub_resource type="Resource" id="Resource_d1ox7"]
+script = ExtResource("1_aj8io")
+enemy = ExtResource("2_s1dop")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_0nqp3"]
+script = ExtResource("1_aj8io")
+enemy = ExtResource("3_20x63")
+weight = 2.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_k50uq"]
+script = ExtResource("1_aj8io")
+enemy = ExtResource("4_7e3jr")
+min_difficulty = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_bcwrb")
+id = &"plains"
+display_name = "Plaines"
+description = "Une vaste clairière parsemée de rochers et de mares. Les prédateurs y chassent en meute."
+template_map = ExtResource("6_w87d6")
+ground_texture = ExtResource("5_20x63")
+ground_texture_alt = ExtResource("6_7e3jr")
+chunk_tags = Array[StringName]([&"open", &"water"])
+fauna = Array[ExtResource("1_aj8io")]([SubResource("Resource_d1ox7"), SubResource("Resource_0nqp3"), SubResource("Resource_k50uq")])
+loot_wood = 0.3
+loot_stone = 0.2
+loot_food = 0.5
+gather_danger = 0.8
+sun_color = Color(1, 0.97, 0.88, 1)
+ambient_color = Color(0.78, 0.84, 0.92, 1)
+background_color = Color(0.13, 0.16, 0.2, 1)

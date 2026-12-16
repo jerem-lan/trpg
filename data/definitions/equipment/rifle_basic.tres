@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://skfiypig3p0u"]
+
+[ext_resource type="Script" uid="uid://b107lmieh3g6e" path="res://data/resources/equipment_data.gd" id="1_fmvie"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="2_5ha36"]
+
+[sub_resource type="Resource" id="Resource_6vxvb"]
+script = ExtResource("2_5ha36")
+attack_range = 5
+damage = 4
+
+[resource]
+script = ExtResource("1_fmvie")
+id = &"rifle_basic"
+display_name = "Fusil standard"
+cost_credits = 80
+stat_bonus = SubResource("Resource_6vxvb")

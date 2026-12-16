@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"intro"
+title = "Introduction (exemple)"
+trigger = 0
+trigger_id = &""
+trigger_value = 1
+requires_story = &""
+order = 0
+script_text = "# Texte d'exemple : remplace-le par le tien.\nCette planète n'est pas celle que nous avions imaginée.\nCommandant | {chef}, notre colonie tient debout, mais nous ne savons presque rien d'ici.\nCommandant | Explorez les environs, soyez prudents. Chaque jour compte, et chaque bouche à nourrir aussi."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitClassData" format=3 uid="uid://b11yfxjhudj6s"]
+
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="1_ttrxp"]
+[ext_resource type="Script" uid="uid://muyvicms43km" path="res://data/resources/unit_class_data.gd" id="2_r8u6y"]
+
+[sub_resource type="Resource" id="Resource_eth3y"]
+script = ExtResource("1_ttrxp")
+max_hp = 9
+move_range = 5
+accuracy = 65
+initiative = 7
+heal_power = 2
+
+[sub_resource type="Resource" id="Resource_lbans"]
+script = ExtResource("1_ttrxp")
+max_hp = 1
+heal_power = 1
+
+[resource]
+script = ExtResource("2_r8u6y")
+id = &"medic"
+display_name = "Médic"
+recruit_cost = 70
+default_weapon_id = &"pistol"
+base_stats = SubResource("Resource_eth3y")
+growth_per_level = SubResource("Resource_lbans")

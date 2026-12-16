@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://cnfenk6o0rclk"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_7nfak"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_wdoex"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="3_ugwop"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="4_lr3ug"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_qhnoo"]
+[ext_resource type="Texture2D" uid="uid://dasoiiu3autf6" path="res://art/terrain/ruins_a.png" id="5_43iq6"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_lr3ug"]
+[ext_resource type="Texture2D" uid="uid://dpobeueobtt0t" path="res://art/terrain/ruins_b.png" id="6_bdn7t"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="7_xpi07"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_ruins_01.tscn" id="8_xye1r"]
+
+[sub_resource type="Resource" id="Resource_43iq6"]
+script = ExtResource("2_wdoex")
+enemy = ExtResource("3_ugwop")
+count = 2
+
+[sub_resource type="Resource" id="Resource_bdn7t"]
+script = ExtResource("2_wdoex")
+enemy = ExtResource("4_lr3ug")
+count = 2
+
+[sub_resource type="Resource" id="Resource_nkbwn"]
+script = ExtResource("7_xpi07")
+template_map = ExtResource("8_xye1r")
+ground_texture = ExtResource("5_43iq6")
+ground_texture_alt = ExtResource("6_bdn7t")
+chunks_x = 4
+tags = Array[StringName]([&"ruins", &"open"])
+seed_value = 710127
+hill_count = 3
+
+[resource]
+script = ExtResource("5_lr3ug")
+id = &"mission_08"
+unlock_requires = Array[StringName]([&"mission_07"])
+story_order = 8
+biome_id = &"ruins"
+display_name = "Crachats"
+description = "Les dilophosaures crachent un venin qui ronge ses victimes. Ne restez pas à découvert."
+map_scene_path = "res://battle/maps/map_ruins_01.tscn"
+difficulty = 3
+generated_map = SubResource("Resource_nkbwn")
+enemy_spawns = Array[ExtResource("2_wdoex")]([SubResource("Resource_43iq6"), SubResource("Resource_bdn7t")])
+reward_credits = 200
+reward_materials = 28
+reward_xp = 90

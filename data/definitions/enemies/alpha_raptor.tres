@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bqwje5esexad6"]
+
+[ext_resource type="Script" uid="uid://bgu7q7tb4spnr" path="res://data/resources/ability_data.gd" id="1_4s0vw"]
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="2_t5qoh"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="3_cuon3"]
+
+[sub_resource type="Resource" id="Resource_vepmw"]
+script = ExtResource("1_4s0vw")
+id = &"leap"
+display_name = "Bond"
+damage = 0
+damage_per_cell = 0
+
+[sub_resource type="Resource" id="Resource_gomsy"]
+script = ExtResource("3_cuon3")
+max_hp = 16
+move_range = 5
+attack_range = 1
+damage = 4
+defense = 1
+accuracy = 75
+initiative = 8
+
+[resource]
+script = ExtResource("2_t5qoh")
+id = &"alpha_raptor"
+display_name = "Raptor alpha"
+stats = SubResource("Resource_gomsy")
+color = Color(0.7, 0.2, 0.1, 1)
+abilities = Array[ExtResource("1_4s0vw")]([SubResource("Resource_vepmw")])
+behavior = &"pack"
+threat = 3
+xp_value = 80

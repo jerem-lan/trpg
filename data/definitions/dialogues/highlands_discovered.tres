@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"highlands_discovered"
+title = "Première arrivée sur les hauts plateaux (exemple)"
+trigger = 5
+trigger_id = &"highlands"
+trigger_value = 1
+requires_story = &""
+order = 10
+script_text = "Le terrain se redresse en falaises et en crêtes. De là-haut, la vue porte loin.\n{chef} | Les hauteurs donnent l'avantage à celui qui les tient. Gardons-le en tête."

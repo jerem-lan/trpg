@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.55, 0.55, 0.6, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.68, 0.68, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_1")
+size = Vector3(0.92, 1.1, 0.92)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_2")
+size = Vector3(1, 0.12, 1)
+
+[node name="WallBlock" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_3")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+mesh = SubResource("Mesh_4")

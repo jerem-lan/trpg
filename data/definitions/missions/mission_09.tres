@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://cmid624mn08nw"]
+
+[ext_resource type="Script" uid="uid://dv5e5ypi451s2" path="res://data/resources/enemy_data.gd" id="1_l2no4"]
+[ext_resource type="Script" uid="uid://b4j0g76wmxq2g" path="res://data/resources/enemy_spawn.gd" id="2_ahqmw"]
+[ext_resource type="Resource" uid="uid://vr0tyggrrcq" path="res://data/definitions/enemies/triceratops.tres" id="3_rf65y"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="4_6c3vy"]
+[ext_resource type="Script" uid="uid://b8ck2a8vc408h" path="res://data/resources/objective_data.gd" id="4_rf65y"]
+[ext_resource type="Script" uid="uid://c4bj62io71e8n" path="res://data/resources/mission_data.gd" id="5_6c3vy"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="5_r3mhc"]
+[ext_resource type="Texture2D" uid="uid://i412jxd0f2ut" path="res://art/terrain/highlands_a.png" id="6_r3mhc"]
+[ext_resource type="Script" uid="uid://qqthdmcfsirf" path="res://data/resources/map_gen_params.gd" id="7_pxf21"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_hill_01.tscn" id="8_u0yvd"]
+
+[sub_resource type="Resource" id="Resource_pxf21"]
+script = ExtResource("2_ahqmw")
+enemy = ExtResource("3_rf65y")
+count = 2
+
+[sub_resource type="Resource" id="Resource_u0yvd"]
+script = ExtResource("2_ahqmw")
+enemy = ExtResource("4_6c3vy")
+count = 3
+aggro_override = 8
+
+[sub_resource type="Resource" id="Resource_652or"]
+script = ExtResource("2_ahqmw")
+enemy = ExtResource("5_r3mhc")
+
+[sub_resource type="Resource" id="Resource_0wkhs"]
+script = ExtResource("7_pxf21")
+template_map = ExtResource("8_u0yvd")
+ground_texture = ExtResource("6_r3mhc")
+chunks_x = 4
+tags = Array[StringName]([&"hill", &"open"])
+seed_value = 710128
+hill_count = 3
+
+[resource]
+script = ExtResource("5_6c3vy")
+id = &"mission_09"
+unlock_requires = Array[StringName]([&"mission_08"])
+story_order = 9
+biome_id = &"highlands"
+display_name = "Territoire des cornus"
+description = "Les tricératops ne bougent que si on s'approche trop près. Leur charge est terrible, mais une caisse bien placée peut leur coûter cher."
+map_scene_path = "res://battle/maps/map_hill_01.tscn"
+max_squad_size = 6
+difficulty = 4
+generated_map = SubResource("Resource_0wkhs")
+enemy_spawns = Array[ExtResource("2_ahqmw")]([SubResource("Resource_pxf21"), SubResource("Resource_u0yvd"), SubResource("Resource_652or")])
+reward_credits = 360
+reward_materials = 55
+reward_xp = 130

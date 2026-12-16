@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3 uid="uid://b6r5mf7okxty6"]
+
+[ext_resource type="Script" uid="uid://dawb0s0byte5o" path="res://data/resources/fauna_entry.gd" id="1_gbcul"]
+[ext_resource type="Resource" uid="uid://dajwbrkjg4smb" path="res://data/definitions/enemies/raptor.tres" id="2_dq0da"]
+[ext_resource type="Resource" uid="uid://vq44tp4s8b30" path="res://data/definitions/enemies/dilophosaur.tres" id="3_jq83p"]
+[ext_resource type="Texture2D" uid="uid://dasoiiu3autf6" path="res://art/terrain/ruins_a.png" id="4_jq83p"]
+[ext_resource type="Script" uid="uid://dge6x0wuolvev" path="res://data/resources/biome_data.gd" id="4_poc4u"]
+[ext_resource type="Texture2D" uid="uid://dpobeueobtt0t" path="res://art/terrain/ruins_b.png" id="5_poc4u"]
+[ext_resource type="PackedScene" path="res://battle/maps/map_ruins_01.tscn" id="5_sil3o"]
+
+[sub_resource type="Resource" id="Resource_0lhoe"]
+script = ExtResource("1_gbcul")
+enemy = ExtResource("2_dq0da")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_y8b1m"]
+script = ExtResource("1_gbcul")
+enemy = ExtResource("3_jq83p")
+weight = 3.0
+max_count = 4
+
+[resource]
+script = ExtResource("4_poc4u")
+id = &"ruins"
+display_name = "Ruines anciennes"
+description = "Des murs effondrés d'une civilisation oubliée. Les couverts abondent, les angles morts aussi."
+template_map = ExtResource("5_sil3o")
+ground_texture = ExtResource("4_jq83p")
+ground_texture_alt = ExtResource("5_poc4u")
+chunk_tags = Array[StringName]([&"ruins", &"open"])
+fauna = Array[ExtResource("1_gbcul")]([SubResource("Resource_0lhoe"), SubResource("Resource_y8b1m")])
+min_missions_completed = 2
+loot_wood = 0.25
+loot_stone = 0.5
+loot_food = 0.25
+sun_color = Color(0.95, 0.88, 0.78, 1)
+sun_energy = 0.9
+ambient_color = Color(0.7, 0.68, 0.72, 1)
+background_color = Color(0.1, 0.1, 0.13, 1)

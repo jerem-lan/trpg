@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://brrqu0hnrs1ta"]
+
+[ext_resource type="Script" uid="uid://b107lmieh3g6e" path="res://data/resources/equipment_data.gd" id="1_yukrs"]
+[ext_resource type="Script" uid="uid://c6hihv53bp6i8" path="res://data/resources/unit_stats.gd" id="2_ciqp4"]
+
+[sub_resource type="Resource" id="Resource_f6lfx"]
+script = ExtResource("2_ciqp4")
+attack_range = 8
+damage = 6
+
+[resource]
+script = ExtResource("1_yukrs")
+id = &"sniper_rifle"
+display_name = "Fusil de précision"
+cost_credits = 150
+allowed_class_ids = Array[StringName]([&"sniper"])
+stat_bonus = SubResource("Resource_f6lfx")

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://b5jm58d2b1ihm"]
+
+[ext_resource type="Script" uid="uid://dtne8ls4lp56j" path="res://data/resources/building_level.gd" id="1_jhmtg"]
+[ext_resource type="Script" uid="uid://jdwtiq07eyxx" path="res://data/resources/building_data.gd" id="2_y8bvh"]
+
+[sub_resource type="Resource" id="Resource_su0lj"]
+script = ExtResource("1_jhmtg")
+cost = {
+&"stone": 20,
+&"wood": 30
+}
+effects = {
+&"wood_per_day": 6
+}
+
+[sub_resource type="Resource" id="Resource_nqutc"]
+script = ExtResource("1_jhmtg")
+cost = {
+&"stone": 50,
+&"wood": 70
+}
+build_days = 3
+effects = {
+&"wood_per_day": 12
+}
+
+[resource]
+script = ExtResource("2_y8bvh")
+id = &"sawmill"
+display_name = "Scierie"
+description = "Des bûcherons abattent les arbres alentour : du bois chaque jour."
+color = Color(0.55, 0.4, 0.25, 1)
+max_count = 2
+levels = Array[ExtResource("1_jhmtg")]([SubResource("Resource_su0lj"), SubResource("Resource_nqutc")])

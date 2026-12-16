@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapChunkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/map_chunk_data.gd" id="1_chunk"]
+
+[resource]
+script = ExtResource("1_chunk")
+id = &"hill_b"
+layout = "......\n......\n..o...\n......\n......\n......"
+heights = "000000\n011100\n012210\n012210\n011100\n000000"
+tags = Array[StringName]([&"hill"])
+weight = 1.0

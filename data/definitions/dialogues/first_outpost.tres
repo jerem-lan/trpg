@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"first_outpost"
+title = "Premier avant-poste terminé (exemple)"
+trigger = 6
+trigger_id = &""
+trigger_value = 1
+requires_story = &""
+order = 20
+script_text = "Un abri, quelques provisions, un drapeau planté dans une terre étrangère.\nCommandant | Un premier avant-poste. C'est ainsi que l'on prend pied sur un monde.\nCommandant | Les blessés pourront s'y reposer, et les relèves y arriveront plus vite."
